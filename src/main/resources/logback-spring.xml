@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+  <!-- dependency required: net.logstash.logback:logstash-logback-encoder -->
+  <property name="SERVICE_NAME" value="logging-demo"/>
+  <property name="ENV" value="dev"/>
+
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+      <!-- static searchable fields -->
+      <customFields>{"service":"${SERVICE_NAME}","env":"${ENV}"}</customFields>
+
+      <!-- include MDC automatically (so MDC keys appear as top-level fields) -->
+      <includeMdc>true</includeMdc>
+
+      <!-- include structured context if available -->
+      <includeContext>true</includeContext>
+
+      <!-- produce pretty JSON (multiline) - set to false in production -->
+      <prettyPrint>true</prettyPrint>
+
+      <!-- choose field name for stack trace -->
+      <stackTraceFieldName>stack_trace</stackTraceFieldName>
+
+      <!-- optionally override timestamp format (LogstashEncoder emits @timestamp by default) -->
+      <!-- <timeStampPattern>yyyy-MM-dd'T'HH:mm:ss.SSSZ</timeStampPattern> -->
+
+    </encoder>
+  </appender>
+
+  <root level="INFO">
+    <appender-ref ref="STDOUT"/>
+  </root>
+</configuration>
